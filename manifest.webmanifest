@@ -1,0 +1,24 @@
+{
+  "name": "10분 3구 저글링 체감 코치",
+  "short_name": "저글링 코치",
+  "description": "1인칭 시점 · 정점 리듬 게임 · 침대 앞 자동 반복 음성 저글링 코치",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0e1117",
+  "theme_color": "#0e1117",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

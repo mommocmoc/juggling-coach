@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="저글링 코치">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="./apple-touch-icon.png">
+  <title>10분 3구 저글링 체감 코치 — 1인칭 시점 & 정점 리듬 훈련</title>
+  <style>
+    :root {
+      --bg-light: #f5f6f8;
+      --bg-dark: #0e1117;
+      --surface-light: #ffffff;
+      --surface-dark: #171c26;
+      --surface-2-light: #eef1f6;
+      --surface-2-dark: #212836;
+      --text-light: #151922;
+      --text-dark: #f1f5f9;
+      --muted-light: #5b6475;
+      --muted-dark: #94a3b8;
+      --border-light: #dce2ec;
+      --border-dark: #2c3547;
+
+      --accent-light: #d9480f;
+      --accent-dark: #ff7a45;
+      --ball1: #ff5a36; /* 1번 공: 오른손 선발 (코랄 오렌지) */
+      --ball2: #00bfa5; /* 2번 공: 왼손 (민트 시안) */
+      --ball3: #ffb703; /* 3번 공: 마의 3번째 공! (골드 옐로) */
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-2: var(--surface-2-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --border: var(--border-light);
+      --accent-color: var(--accent-light);
+
+      color-scheme: light dark;
+      accent-color: var(--accent-color);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-2: var(--surface-2-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+        --border: var(--border-dark);
+        --accent-color: var(--accent-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-2: light-dark(var(--surface-2-light), var(--surface-2-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --accent-color: light-dark(var(--accent-light), var(--accent-dark));
+      }
+    }
+
+    @supports not (accent-color: var(--accent-color)) {
+      input[type="range"] {
+        -webkit-appearance: none;
+        appearance: none;
+        background: transparent;
+      }
+      input[type="range"]::-webkit-slider-runnable-track {
+        width: 100%;
+        height: 8px;
+        background: linear-gradient(to right, var(--accent-color) var(--progress, 50%), #88888855 var(--progress, 50%));
+        border-radius: 4px;
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        height: 18px;
+        width: 18px;
+        border-radius: 50%;
+        background: var(--accent-color);
+        cursor: pointer;
+        margin-top: -5px;
+      }
+      input[type="range"]::-moz-range-track {
+        width: 100%;
+        height: 8px;
+        background: #88888855;
+        border-radius: 4px;
+      }
+      input[type="range"]::-moz-range-thumb {
+        height: 18px;
+        width: 18px;
+        border-radius: 50%;
+        background: var(--accent-color);
+        cursor: pointer;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: env(safe-area-inset-bottom, 24px);
+    }
+
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: max(16px, calc(env(safe-area-inset-top, 0px) + 8px)) max(14px, env(safe-area-inset-right, 14px)) 40px max(14px, env(safe-area-inset-left, 14px));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    header.hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-title h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .core-rule-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .core-rule-pill strong {
+      color: var(--accent-color);
+    }
+
+    /* Mode Tabs */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-tab {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 11px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .mode-tab.active {
+      background: var(--accent-color);
+      color: #ffffff;
+    }
+
+    .mode-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mode-panel.active {
+      display: flex;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    /* Stage Selector */
+    .stage-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    @media (max-width: 680px) {
+      .stage-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .stage-strip button:last-child {
+        grid-column: span 2;
+      }
+    }
+
+    .stage-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 9px 10px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.15s, transform 0.1s;
+    }
+
+    .stage-btn .step-tag {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .stage-btn .step-name {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .stage-btn.active {
+      border: 2px solid var(--accent-color);
+      background: var(--surface);
+    }
+
+    .stage-btn.active .step-tag {
+      color: var(--accent-color);
+    }
+
+    /* Coach Banner */
+    .coach-explain {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border-left: 4px solid var(--accent-color);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .coach-explain h2 {
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+
+    .coach-explain p {
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    .coach-explain .why-tip {
+      font-size: 0.81rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Canvas Viewport */
+    .viewport-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0b0f19;
+    }
+
+    canvas#povCanvas, canvas#gameCanvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 11;
+      touch-action: manipulation;
+    }
+
+    @media (max-width: 600px) {
+      canvas#povCanvas, canvas#gameCanvas {
+        aspect-ratio: 4 / 4.3;
+      }
+    }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ball-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .badge-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 700;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Controls Toolbar */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .btn.primary {
+      background: var(--accent-color);
+      border-color: var(--accent-color);
+      color: #fff;
+    }
+
+    .btn.active-toggle {
+      border-color: var(--accent-color);
+      color: var(--accent-color);
+      background: var(--surface);
+    }
+
+    .slider-box {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .slider-box label {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .check-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .check-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    /* Mode 2: Finger Timing Game */
+    .tap-pads {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .tap-pad {
+      appearance: none;
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 20px 12px;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 0.06s, border-color 0.1s, background 0.1s;
+    }
+
+    .tap-pad:active, .tap-pad.pressed {
+      transform: scale(0.97);
+      border-color: var(--accent-color);
+      background: var(--surface);
+    }
+
+    .tap-pad .hand-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .tap-pad .key-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .game-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .streak-pill {
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    /* Mode 3: Hands-free Bedside Audio Coach */
+    .audio-stage-display {
+      text-align: center;
+      padding: 28px 16px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .big-cue {
+      font-size: clamp(2rem, 7vw, 3.3rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      min-height: 1.3em;
+    }
+
+    .beat-dots {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .beat-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      background: var(--surface);
+      transition: transform 0.1s, background 0.1s;
+    }
+
+    .beat-circle.lit-1 { background: var(--ball1); color: #fff; border-color: var(--ball1); transform: scale(1.18); }
+    .beat-circle.lit-2 { background: var(--ball2); color: #fff; border-color: var(--ball2); transform: scale(1.18); }
+    .beat-circle.lit-3 { background: var(--ball3); color: #111; border-color: var(--ball3); transform: scale(1.18); }
+
+    /* Troubleshooting FAQ Cards */
+    .trouble-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .trouble-item {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .trouble-item h3 {
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: var(--accent-color);
+    }
+
+    .trouble-item p {
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-title">
+        <h1>🤹 10분 3구 저글링 체감 코치</h1>
+        <p>평면 그림 대신 <strong>내 눈시점(1인칭) + 정점(Peak) 소리 신호 + 손가락 리허설</strong>로 뇌 브레이크를 풉니다</p>
+      </div>
+      <div class="core-rule-pill">
+        핵심 공식: 잡을 때 던지지 말고, <strong>앞선 공이 이마 높이 ‘정점’에 멈칫할 때</strong> 반대 손 출발!
+      </div>
+    </header>
+
+    <nav class="mode-tabs" aria-label="훈련 모드 선택">
+      <button type="button" class="mode-tab active" data-mode="pov">1. 👀 내 눈시점(1인칭)<br>단계별 체감 뷰</button>
+      <button type="button" class="mode-tab" data-mode="game">2. 🎮 손가락 리허설<br>정점 타이밍 게임</button>
+      <button type="button" class="mode-tab" data-mode="voice">3. 🔊 폰 내려놓고 실전<br>침대 앞 음성 코치</button>
+    </nav>
+
+    <!-- ==================== MODE 1: 1ST PERSON POV SIMULATOR ==================== -->
+    <section id="panel-pov" class="mode-panel active">
+      <div class="card">
+        <div class="stage-strip" id="stageStrip">
+          <button type="button" class="stage-btn" data-stage="1">
+            <span class="step-tag">STEP 1 · 궤적 고정</span>
+            <span class="step-name">공 1개 안쪽 퍼올리기</span>
+          </button>
+          <button type="button" class="stage-btn" data-stage="2">
+            <span class="step-tag">STEP 2 · 빈 박자 열기</span>
+            <span class="step-name">공 2개 + 허벅지 ‘짝!’</span>
+          </button>
+          <button type="button" class="stage-btn active" data-stage="3">
+            <span class="step-tag">STEP 3 · 브레이크 파괴 ★</span>
+            <span class="step-name">3번 던지고 전부 버리기</span>
+          </button>
+          <button type="button" class="stage-btn" data-stage="4">
+            <span class="step-tag">STEP 4 · 첫 성공</span>
+            <span class="step-name">3구 플래시 (던3·잡3)</span>
+          </button>
+          <button type="button" class="stage-btn" data-stage="5">
+            <span class="step-tag">STEP 5 · 무한 루프</span>
+            <span class="step-name">연속 3구 캐스케이드</span>
+          </button>
+        </div>
+
+        <div class="coach-explain" id="stageExplain">
+          <h2>★ STEP 3. 왜 3번째 공에서 손이 멈출까요? → “잡지 말고 침대에 다 버리세요!”</h2>
+          <p>2번 공을 <strong>잡으려고 생각하는 순간</strong> 오른손에 쥔 노란 3번 공이 얼어붙습니다. 침대 앞에 서서 <strong>오른(1) → 왼(2) → 오른(3)</strong> 세 번만 허공 정점에 띄운 뒤, <strong>팔짱을 끼고 공 3개가 전부 침대에 툭·툭·툭 떨어지게 두세요.</strong></p>
+          <div class="why-tip">💡 아래 화면 중앙의 <strong>[+ 시선 고정점]</strong>만 쳐다보면서, 공이 위쪽 노란 정점 링에 닿을 때 다음 손이 출발하는 박자를 느껴보세요.</div>
+        </div>
+      </div>
+
+      <div class="viewport-wrap">
+        <canvas id="povCanvas" width="900" height="620"></canvas>
+        <div class="legend-bar">
+          <div class="ball-badges">
+            <span class="badge-dot"><span class="dot" style="background:#ff5a36"></span>1번 공 (오른손 앞쪽 선발)</span>
+            <span class="badge-dot"><span class="dot" style="background:#00bfa5"></span>2번 공 (왼손 대기)</span>
+            <span class="badge-dot"><span class="dot" style="background:#ffb703"></span>3번 공 (오른손 손바닥 안쪽 → 3번째 탈출!)</span>
+          </div>
+          <span style="color:var(--muted)">우측 상단 미니맵: 내 코앞 ‘유리창 평면’ 옆모습</span>
+        </div>
+      </div>
+
+      <div class="card controls-grid">
+        <div class="btn-row">
+          <button type="button" class="btn primary" id="btnPlayPause">⏸ 일시정지</button>
+          <button type="button" class="btn" id="btnReplayCycle">↺ 처음부터 다시 보기</button>
+          <button type="button" class="btn active-toggle" id="btnSoundToggle">🔔 정점 타격음 켜짐</button>
+        </div>
+
+        <div class="slider-box">
+          <label for="speedRange">
+            <span>재생 속도 (슬로우 모션 체감)</span>
+            <strong id="speedVal">0.65x (입문 추천)</strong>
+          </label>
+          <input type="range" id="speedRange" min="30" max="115" value="65">
+        </div>
+
+        <div class="check-row">
+          <label>
+            <input type="checkbox" id="chkPeakFreeze" checked>
+            <span>⚡ 정점(던질 타이밍)에서 0.25초 슬로우 강조</span>
+          </label>
+          <label>
+            <input type="checkbox" id="chkVoiceCue">
+            <span>🗣️ 한국어 구령 소리 함께 듣기</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 2: FINGER PEAK TIMING GAME ==================== -->
+    <section id="panel-game" class="mode-panel">
+      <div class="card">
+        <div class="game-hud">
+          <div>
+            <h2 style="font-size:1.02rem;font-weight:800;">🎮 손가락으로 먼저 깨우치는 ‘정점 출발’ 리듬 게임</h2>
+            <p style="font-size:0.84rem;color:var(--muted);">공을 잡은 뒤 던지면 늦습니다! <strong>앞선 공이 위쪽 노란 [PEAK 링] 안에 들어왔을 때</strong> 반대 손을 눌러보세요.</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="streak-pill" id="gameStreak">연속 성공: 0 / 6</span>
+            <button type="button" class="btn" id="btnGameReset">초기화</button>
+          </div>
+        </div>
+
+        <div class="viewport-wrap" style="margin-bottom:12px;">
+          <canvas id="gameCanvas" width="900" height="540"></canvas>
+        </div>
+
+        <div class="tap-pads">
+          <button type="button" class="tap-pad" id="padLeft">
+            <span class="hand-title">🤚 왼손 안쪽 퍼올리기</span>
+            <span class="key-hint">키보드 [ F ] 또는 왼쪽 버튼 터치</span>
+          </button>
+          <button type="button" class="tap-pad" id="padRight">
+            <span class="hand-title">✋ 오른손 안쪽 퍼올리기</span>
+            <span class="key-hint">키보드 [ J ] 또는 오른쪽 버튼 터치</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 3: BEDSIDE HANDS-FREE VOICE COACH ==================== -->
+    <section id="panel-voice" class="mode-panel">
+      <div class="card" style="display:flex;flex-direction:column;gap:14px;">
+        <div>
+          <h2 style="font-size:1.05rem;font-weight:800;">🔊 폰을 침대 위에 내려놓고 ‘귀로만’ 따라 하는 실전 코치</h2>
+          <p style="font-size:0.85rem;color:var(--muted);">양말 뭉치나 공 3개를 들고 침대 앞에 서세요. 화면을 보지 않아도 <strong>구령 → 4초 동안 공 줍고 준비 → 다시 구령</strong>을 자동으로 반복해 줍니다.</p>
+        </div>
+
+        <div class="btn-row" id="drillPresetRow">
+          <button type="button" class="btn active-toggle" data-drill="clap">훈련 A: 공 2개 ‘오른 - 왼 - 허벅지 짝!’</button>
+          <button type="button" class="btn" data-drill="drop3">훈련 B: 공 3개 ‘오른 - 왼 - 오른 - 다 버려!’ (강력 추천)</button>
+          <button type="button" class="btn" data-drill="flash3">훈련 C: 공 3개 ‘하나 - 둘 - 셋 - 착·착·착!’</button>
+          <button type="button" class="btn" data-drill="cascade">훈련 D: 연속 메트로놈 (오른·왼 무한 박자)</button>
+        </div>
+
+        <div class="audio-stage-display">
+          <div style="font-size:0.84rem;color:var(--muted);font-weight:700;" id="drillStatusText">대기 중 — 아래 시작 버튼을 누르고 침대 앞에 서세요</div>
+          <div class="big-cue" id="bigCueText">준비되셨나요?</div>
+          <div class="beat-dots">
+            <div class="beat-circle" id="bc1">1</div>
+            <div class="beat-circle" id="bc2">2</div>
+            <div class="beat-circle" id="bc3">3</div>
+          </div>
+        </div>
+
+        <div class="controls-grid">
+          <div class="btn-row">
+            <button type="button" class="btn primary" id="btnStartDrill" style="padding:12px 20px;font-size:0.95rem;">▶ 자동 반복 코칭 시작</button>
+          </div>
+          <div class="slider-box">
+            <label for="bpmRange">
+              <span>던지는 박자 간격 (이마 높이 기준)</span>
+              <strong id="bpmVal">108 BPM (표준 이마 높이)</strong>
+            </label>
+            <input type="range" id="bpmRange" min="84" max="136" value="108">
+          </div>
+          <div class="slider-box">
+            <label for="restRange">
+              <span>세트 사이 공 줍는 휴식 시간</span>
+              <strong id="restVal">4초 휴식</strong>
+            </label>
+            <input type="range" id="restRange" min="2" max="8" value="4">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:0.96rem;font-weight:800;">🛠️ 연습하다 막힐 때 10초 자가 진단표</h2>
+        <div class="trouble-grid">
+          <div class="trouble-item">
+            <h3>Q. 3번째 공을 던질 때 손이 굳어요</h3>
+            <p>2번 공을 <strong>잡으려는 생각</strong> 때문입니다. 잡는 건 금지! 침대 위에 3개 다 떨어뜨리는 것만 10번 연속 성공하면 뇌 브레이크가 즉시 풀립니다.</p>
+          </div>
+          <div class="trouble-item">
+            <h3>Q. 공이 자꾸 앞으로 멀리 날아가요</h3>
+            <p>손바닥을 밖에서 안으로 쓰지 않고 밑에서 앞으로 밀어 던져서 그렇습니다. 팔꿈치를 옆구리에 붙이고 <strong>배꼽 쪽(안쪽)으로 동그랗게 퍼올리세요.</strong></p>
+          </div>
+          <div class="trouble-item">
+            <h3>Q. 공끼리 공중에서 자꾸 부딪혀요</h3>
+            <p>앞선 공이 정점을 지나 내려오기 시작할 때 너무 늦게 던졌거나, 정중앙으로 던졌기 때문입니다. 오른손은 <strong>왼쪽 눈썹 위</strong>, 왼손은 <strong>오른쪽 눈썹 위</strong>를 조준하세요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      // ---------- Range slider fallback progress sync ----------
+      const syncSliderProgress = (el) => {
+        const min = parseFloat(el.min || 0);
+        const max = parseFloat(el.max || 100);
+        const val = parseFloat(el.value || 0);
+        const pct = ((val - min) / (max - min)) * 100;
+        el.style.setProperty('--progress', `${pct}%`);
+      };
+      document.querySelectorAll('input[type="range"]').forEach((el) => {
+        syncSliderProgress(el);
+        el.addEventListener('input', () => syncSliderProgress(el));
+      });
+
+      // ---------- Theme listener ----------
+      const darkMQ = window.matchMedia('(prefers-color-scheme: dark)');
+      let isDark = darkMQ.matches;
+      darkMQ.addEventListener('change', (e) => { isDark = e.matches; });
+
+      // ---------- Web Audio + Korean Speech Synthesis ----------
+      let audioCtx = null;
+      function ensureAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      }
+
+      function playTone(freq = 520, duration = 0.09, type = 'triangle', gainVal = 0.22) {
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.01);
+      }
+
+      function speakKo(text, rate = 1.25) {
+        if (!('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'ko-KR';
+          u.rate = rate;
+          u.pitch = 1.05;
+          window.speechSynthesis.speak(u);
+        } catch (_) {}
+      }
+
+      // ---------- Mode Switching ----------
+      let activeMode = 'pov';
+      document.querySelectorAll('.mode-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          ensureAudio();
+          activeMode = tab.dataset.mode;
+          document.querySelectorAll('.mode-tab').forEach((t) => t.classList.toggle('active', t === tab));
+          document.querySelectorAll('.mode-panel').forEach((p) => p.classList.toggle('active', p.id === `panel-${activeMode}`));
+          if (activeMode !== 'voice' && drillTimer) {
+            stopDrill();
+          }
+        });
+      });
+
+      // =========================================================================
+      // MODE 1: 1ST-PERSON POV CASCADE SIMULATOR
+      // =========================================================================
+      const povCanvas = document.getElementById('povCanvas');
+      const ctx = povCanvas.getContext('2d');
+
+      const STAGES = {
+        1: {
+          title: 'STEP 1. 공 1개 ‘안쪽에서 눈썹 위로 퍼올리기’ (시선 고정 훈련)',
+          desc: '손을 쳐다보지 마세요! 화면 정중앙 [+ 시선 고정점]만 보면서, 오른손이 배꼽 쪽(안쪽)으로 살짝 파고들며 왼쪽 눈썹 위 정점으로 공을 띄웁니다.',
+          tip: '💡 왼손이 공을 마중 나가 위로 올라가면 실패입니다. 팔꿈치를 옆구리에 붙이고 배꼽 높이까지 공이 내려올 때까지 기다리세요.',
+          loopBeats: 4.2,
+          throws: [
+            { beat: 0.2, ball: 0, from: 'R', to: 'L', catchIt: true, label: '오른손 안쪽 퍼올리기!' }
+          ]
+        },
+        2: {
+          title: 'STEP 2. 공 2개 ‘오른 → 왼 → 허벅지 짝!’ (3번 공이 들어갈 빈 박자 열기)',
+          desc: '공은 2개만 쥐지만 박자는 3박자입니다! 1번 공이 정점에 닿을 때 왼손(2번 공)을 던지고, 2번 공이 정점에 닿는 순간 빈 오른손으로 허벅지를 ‘짝!’ 치세요.',
+          tip: '💡 ‘던지고-받고-던지고’가 아니라 ‘오른 - 왼 - 짝!(그다음 착·착)’입니다. 이 ‘짝!’ 자리가 바로 다음 단계의 3번 공 출발 타이밍입니다!',
+          loopBeats: 5.2,
+          clapBeat: 2.2,
+          throws: [
+            { beat: 0.2, ball: 0, from: 'R', to: 'L', catchIt: true, label: '1번 공 출발 (오른손)' },
+            { beat: 1.2, ball: 1, from: 'L', to: 'R', catchIt: true, label: '1번 정점! → 2번 공 출발 (왼손)' }
+          ]
+        },
+        3: {
+          title: '★ STEP 3. 마의 벽 돌파: ‘3번 던지고 팔짱 끼기 (전부 침대에 버리기!)’',
+          desc: '2번 공을 잡으려고 하면 오른손의 노란 3번 공이 멈춥니다! 침대 앞에 서서 [오른 1 → 왼 2 → 오른 3] 세 번만 정점 박자에 띄우고 전부 침대에 툭·툭·툭 떨어뜨리세요.',
+          tip: '💡 아래 화면에서 초록 2번 공이 정점 링에 닿는 순간(Beat 2), 오른손이 잡을 생각을 끄고 노란 3번 공을 먼저 쏘아 올리는 장면을 유심히 보세요!',
+          loopBeats: 5.8,
+          throws: [
+            { beat: 0.2, ball: 0, from: 'R', to: 'L', catchIt: false, label: '1번 투척 (오른손 앞쪽 공)' },
+            { beat: 1.2, ball: 1, from: 'L', to: 'R', catchIt: false, label: '1번 정점! → 2번 투척 (왼손)' },
+            { beat: 2.2, ball: 2, from: 'R', to: 'L', catchIt: false, label: '⚡ 2번 정점! 잡지 말고 3번 공 탈출!!' }
+          ]
+        },
+        4: {
+          title: 'STEP 4. 3구 플래시: ‘딱 3번 던지고 3번 그대로 받아 멈추기’',
+          desc: 'STEP 3에서 3번 공이 막힘없이 나가기 시작했다면, 팔짱을 끼는 대신 그 자리에 가만히 손바닥만 열어두세요. 공 3개가 알아서 손안으로 착·착·착 떨어집니다!',
+          tip: '💡 처음 3구 플래시에 성공하면 이미 저글링의 90%를 끝낸 겁니다. 연속으로 하지 말고 깔끔하게 3개 받고 멈추기를 5번 성공해 보세요.',
+          loopBeats: 5.8,
+          throws: [
+            { beat: 0.2, ball: 0, from: 'R', to: 'L', catchIt: true, label: '1번 투척 (오른손)' },
+            { beat: 1.2, ball: 1, from: 'L', to: 'R', catchIt: true, label: '1번 정점! → 2번 투척 (왼손)' },
+            { beat: 2.2, ball: 2, from: 'R', to: 'L', catchIt: true, label: '2번 정점! → 3번 투척 후 착·착·착!' }
+          ]
+        },
+        5: {
+          title: 'STEP 5. 무한 3구 캐스케이드: ‘정점마다 반대 손 자동 발사’',
+          desc: '오른손·왼손이 안쪽으로 작은 동그라미(∞ 모양)를 그리며 교차합니다. 내 눈은 오직 중앙 [+ 시선 고정점]만 보고, 공이 꼭대기에 보일 때마다 반대 손을 퍼올립니다.',
+          tip: '💡 손은 언제나 바깥에서 공을 받아서 → 배꼽 안쪽으로 데려온 뒤 → 반대쪽 눈썹 위로 퍼올립니다.',
+          continuous: true,
+          loopBeats: 6.0
+        }
+      };
+
+      const BALL_COLORS = ['#ff5a36', '#00bfa5', '#ffb703'];
+      const BALL_NAMES = ['1', '2', '3'];
+
+      let currentStage = 3;
+      let isPlaying = true;
+      let soundOn = true;
+      let voiceOn = false;
+      let peakFreezeOn = true;
+      let speedMul = 0.65;
+
+      let beatTime = 0; // current beat in stage cycle
+      let lastFrameTs = performance.now();
+      let triggeredEvents = new Set();
+      let activeBanner = '';
+      let activePeakSide = null; // 'L' or 'R' flash timer
+      let peakFlashTimer = 0;
+
+      const stageExplainEl = document.getElementById('stageExplain');
+      function selectStage(st) {
+        currentStage = Number(st);
+        beatTime = 0;
+        triggeredEvents.clear();
+        activeBanner = '';
+        document.querySelectorAll('.stage-btn').forEach((b) => {
+          b.classList.toggle('active', Number(b.dataset.stage) === currentStage);
+        });
+        const info = STAGES[currentStage];
+        stageExplainEl.innerHTML = `
+          <h2>${info.title}</h2>
+          <p>${info.desc}</p>
+          <div class="why-tip">${info.tip}</div>
+        `;
+      }
+
+      document.querySelectorAll('.stage-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          ensureAudio();
+          selectStage(btn.dataset.stage);
+        });
+      });
+
+      document.getElementById('btnPlayPause').addEventListener('click', (e) => {
+        ensureAudio();
+        isPlaying = !isPlaying;
+        e.currentTarget.textContent = isPlaying ? '⏸ 일시정지' : '▶ 재생';
+      });
+
+      document.getElementById('btnReplayCycle').addEventListener('click', () => {
+        ensureAudio();
+        beatTime = 0;
+        triggeredEvents.clear();
+        isPlaying = true;
+        document.getElementById('btnPlayPause').textContent = '⏸ 일시정지';
+      });
+
+      document.getElementById('btnSoundToggle').addEventListener('click', (e) => {
+        ensureAudio();
+        soundOn = !soundOn;
+        e.currentTarget.classList.toggle('active-toggle', soundOn);
+        e.currentTarget.textContent = soundOn ? '🔔 정점 타격음 켜짐' : '🔕 타격음 꺼짐';
+      });
+
+      document.getElementById('speedRange').addEventListener('input', (e) => {
+        speedMul = Number(e.target.value) / 100;
+        const label = speedMul <= 0.5 ? '초슬로우' : speedMul <= 0.75 ? '입문 추천' : speedMul < 1.0 ? '연습 속도' : '실제 속도';
+        document.getElementById('speedVal').textContent = `${speedMul.toFixed(2)}x (${label})`;
+      });
+
+      document.getElementById('chkPeakFreeze').addEventListener('change', (e) => {
+        peakFreezeOn = e.target.checked;
+      });
+      document.getElementById('chkVoiceCue').addEventListener('change', (e) => {
+        ensureAudio();
+        voiceOn = e.target.checked;
+      });
+
+      // Geometry in POV Canvas (900 x 620)
+      // Eye-level Peak Zone around y = 175; Hands around y = 485 (peripheral vision)
+      const FLIGHT_BEATS = 2.05; // Peak occurs at +1.025 beats after throw! Next throw is +1.0 beat!
+      const PEAK_OFFSET = FLIGHT_BEATS * 0.5;
+
+      function getHandAnchors(W, H) {
+        return {
+          L_catch: { x: W * 0.24, y: H * 0.78 },
+          L_throw: { x: W * 0.39, y: H * 0.79 },
+          R_catch: { x: W * 0.76, y: H * 0.78 },
+          R_throw: { x: W * 0.61, y: H * 0.79 },
+          Peak_L:  { x: W * 0.38, y: H * 0.27 }, // Right hand aims here (left eyebrow)
+          Peak_R:  { x: W * 0.62, y: H * 0.27 }  // Left hand aims here (right eyebrow)
+        };
+      }
+
+      // Compute continuous cascade (Stage 5) or finite stage state at beat `b`
+      function computeSceneState(b, W, H) {
+        const A = getHandAnchors(W, H);
+        const balls = [
+          { id: 0, x: A.R_throw.x + 14, y: A.R_throw.y - 8, z: 0.08, inAir: false, dropped: false },
+          { id: 1, x: A.L_throw.x, y: A.L_throw.y, z: 0, inAir: false, dropped: false },
+          { id: 2, x: A.R_catch.x - 10, y: A.R_catch.y + 12, z: -0.05, inAir: false, dropped: false }
+        ];
+
+        // Hand scoop animation positions
+        let handL = { x: (A.L_catch.x + A.L_throw.x) * 0.5, y: A.L_catch.y };
+        let handR = { x: (A.R_catch.x + A.R_throw.x) * 0.5, y: A.R_catch.y };
+        let clapPulse = 0;
+
+        const applyScoop = (handSide, sinceThrow) => {
+          // Scoop circle: catch outer -> dip down & inward -> release inner -> drift outer
+          const phase = ((sinceThrow % 2) + 2) % 2; // 2-beat cycle per hand
+          const angle = (phase / 2) * Math.PI * 2;
+          const cx = handSide === 'L' ? (A.L_catch.x + A.L_throw.x) * 0.5 : (A.R_catch.x + A.R_throw.x) * 0.5;
+          const cy = A.L_catch.y + 10;
+          const rx = (A.L_throw.x - A.L_catch.x) * 0.55;
+          const ry = 24;
+          // At phase = 0 (throw), hand is inner & moving up!
+          if (handSide === 'L') {
+            return { x: cx + Math.cos(angle) * rx, y: cy + Math.sin(angle) * ry };
+          } else {
+            return { x: cx - Math.cos(angle) * rx, y: cy + Math.sin(angle) * ry };
+          }
+        };
+
+        if (currentStage === 5) {
+          // Continuous 3-ball cascade! Period = 6 beats (Right throws on even beats 0,2,4; Left throws on odd beats 1,3,5)
+          // Ball k is thrown at beats k, k+3, k+6...
+          handR = applyScoop('R', b);
+          handL = applyScoop('L', b - 1);
+
+          for (let k = 0; k < 3; k++) {
+            // Find most recent throw <= b (considering periodicity of 6 beats)
+            // Across unwrapped timeline, throws of ball k happen at t_n = k + 3*n.
+            // Since k + 3*n alternates hands each n (even n -> R to L if k%2==0), period for same hand+ball is 6!
+            // Let's use unwrapped virtual beat `ub = b + 12` so there's always a clean history!
+            const ub = b + 12;
+            const n = Math.floor((ub - k) / 3);
+            const tThrow = k + 3 * n;
+            const dt = ub - tThrow;
+            const fromSide = (tThrow % 2 === 0) ? 'R' : 'L';
+            const toSide = fromSide === 'R' ? 'L' : 'R';
+
+            if (dt <= FLIGHT_BEATS) {
+              const u = dt / FLIGHT_BEATS; // 0..1
+              const startPt = fromSide === 'R' ? A.R_throw : A.L_throw;
+              const endPt = toSide === 'L' ? A.L_catch : A.R_catch;
+              const peakPt = fromSide === 'R' ? A.Peak_L : A.Peak_R;
+              // Parabolic arc passing through startPt (u=0), peakPt (u=0.5), endPt (u=1)
+              const x = startPt.x + (endPt.x - startPt.x) * u;
+              const baseLineY = startPt.y + (endPt.y - startPt.y) * u;
+              const arcLift = (baseLineY - peakPt.y) * 4 * u * (1 - u);
+              balls[k].x = x;
+              balls[k].y = baseLineY - arcLift;
+              balls[k].inAir = true;
+              balls[k].u = u;
+              balls[k].peakTarget = peakPt;
+            } else {
+              // Held in `toSide` hand, riding the inward scoop!
+              const h = toSide === 'L' ? handL : handR;
+              balls[k].x = h.x;
+              balls[k].y = h.y - 6;
+              balls[k].inAir = false;
+            }
+          }
+          return { balls, handL, handR, visibleCount: 3, clapPulse };
+        }
+
+        // Stages 1..4 (Discrete guided drills)
+        const st = STAGES[currentStage];
+        const visibleCount = currentStage === 1 ? 1 : currentStage === 2 ? 2 : 3;
+
+        // Initial resting positions in hands before throw
+        if (visibleCount === 1) {
+          balls[0].x = handR.x; balls[0].y = handR.y - 6;
+        } else if (visibleCount === 2) {
+          balls[0].x = handR.x; balls[0].y = handR.y - 6;
+          balls[1].x = handL.x; balls[1].y = handL.y - 6;
+        } else {
+          // 2 balls in Right hand (1 in front fingers, 3 in back palm), 1 ball in Left hand
+          balls[0].x = handR.x - 14; balls[0].y = handR.y - 12;
+          balls[1].x = handL.x;      balls[1].y = handL.y - 8;
+          balls[2].x = handR.x + 14; balls[2].y = handR.y + 4;
+        }
+
+        if (st.clapBeat && b >= st.clapBeat && b <= st.clapBeat + 0.55) {
+          const cp = (b - st.clapBeat) / 0.55;
+          clapPulse = Math.sin(cp * Math.PI);
+          handR.y += clapPulse * 38; // Tap right thigh!
+        }
+
+        st.throws.forEach((th) => {
+          if (b < th.beat) {
+            // Pre-scoop windup 0.35 beats before throw
+            if (b >= th.beat - 0.35) {
+              const w = (b - (th.beat - 0.35)) / 0.35;
+              const dip = Math.sin(w * Math.PI) * 20;
+              if (th.from === 'R') {
+                handR.x -= dip * 1.1;
+                handR.y += dip * 0.7;
+                if (th.ball === 0) { balls[0].x = handR.x - 8; balls[0].y = handR.y - 8; }
+                if (th.ball === 2) { balls[2].x = handR.x; balls[2].y = handR.y - 6; }
+              } else {
+                handL.x += dip * 1.1;
+                handL.y += dip * 0.7;
+                balls[th.ball].x = handL.x;
+                balls[th.ball].y = handL.y - 8;
+              }
+            }
+            return;
+          }
+
+          const dt = b - th.beat;
+          const startPt = th.from === 'R' ? A.R_throw : A.L_throw;
+          const endPt = th.to === 'L' ? A.L_catch : A.R_catch;
+          const peakPt = th.from === 'R' ? A.Peak_L : A.Peak_R;
+
+          if (th.catchIt) {
+            if (dt <= FLIGHT_BEATS) {
+              const u = dt / FLIGHT_BEATS;
+              const x = startPt.x + (endPt.x - startPt.x) * u;
+              const baseLineY = startPt.y + (endPt.y - startPt.y) * u;
+              const arcLift = (baseLineY - peakPt.y) * 4 * u * (1 - u);
+              balls[th.ball].x = x;
+              balls[th.ball].y = baseLineY - arcLift;
+              balls[th.ball].inAir = true;
+              balls[th.ball].u = u;
+              balls[th.ball].peakTarget = peakPt;
+            } else {
+              // Caught in destination hand!
+              const catchOffset = th.ball === 2 ? -14 : 0;
+              const dest = th.to === 'L' ? handL : handR;
+              balls[th.ball].x = dest.x + catchOffset;
+              balls[th.ball].y = dest.y - 8;
+              balls[th.ball].inAir = false;
+            }
+          } else {
+            // Stage 3: Let all 3 balls drop onto the bed/mattress at bottom!
+            const dropTotalBeats = FLIGHT_BEATS * 1.18;
+            if (dt <= dropTotalBeats) {
+              const u = dt / FLIGHT_BEATS; // goes past 1.0 down to mattress y = H * 0.92
+              const x = startPt.x + (endPt.x - startPt.x) * Math.min(u, 1.18);
+              const baseLineY = startPt.y;
+              const arcLift = (baseLineY - peakPt.y) * 4 * u * (1 - u);
+              balls[th.ball].x = x;
+              balls[th.ball].y = Math.min(H * 0.91, baseLineY - arcLift);
+              balls[th.ball].inAir = u < 1.12;
+              balls[th.ball].dropped = u >= 1.12;
+              balls[th.ball].u = u;
+              balls[th.ball].peakTarget = peakPt;
+            } else {
+              balls[th.ball].x = endPt.x + (th.ball === 2 ? 32 : 0);
+              balls[th.ball].y = H * 0.91;
+              balls[th.ball].inAir = false;
+              balls[th.ball].dropped = true;
+            }
+            // Fold arms in Stage 3 after 3rd ball leaves!
+            if (b > 2.55) {
+              const fold = Math.min(1, (b - 2.55) / 0.4);
+              handL.x = handL.x + (W * 0.46 - handL.x) * fold;
+              handR.x = handR.x + (W * 0.54 - handR.x) * fold;
+              handL.y = handL.y - 28 * fold;
+              handR.y = handR.y - 28 * fold;
+            }
+          }
+        });
+
+        return { balls, handL, handR, visibleCount, clapPulse };
+      }
+
+      function triggerStageAudioAndCues(prevB, nextB) {
+        if (currentStage === 5) {
+          // Trigger on integer beats 0,1,2,3,4,5
+          const bFloorPrev = Math.floor(prevB);
+          const bFloorNext = Math.floor(nextB);
+          if (bFloorNext !== bFloorPrev && bFloorNext >= 0 && bFloorNext < 6) {
+            const isRight = bFloorNext % 2 === 0;
+            activePeakSide = isRight ? 'R' : 'L';
+            peakFlashTimer = 0.32;
+            activeBanner = isRight ? '⚡ 왼손 공 정점! → 오른손 안쪽 퍼올리기' : '⚡ 오른손 공 정점! → 왼손 안쪽 퍼올리기';
+            if (soundOn) playTone(isRight ? 440 : 587.33, 0.09, 'triangle', 0.22);
+            if (voiceOn) speakKo(isRight ? '오른' : '왼', 1.45);
+          }
+          return;
+        }
+
+        const st = STAGES[currentStage];
+        st.throws.forEach((th, idx) => {
+          const keyThrow = `th_${idx}`;
+          if (!triggeredEvents.has(keyThrow) && nextB >= th.beat) {
+            triggeredEvents.add(keyThrow);
+            activeBanner = th.label;
+            if (idx > 0) {
+              activePeakSide = th.from === 'L' ? 'L' : 'R';
+              peakFlashTimer = 0.4;
+            }
+            if (soundOn) {
+              const freqs = [440, 554.37, 659.25];
+              playTone(freqs[idx] || 520, 0.11, 'triangle', 0.25);
+            }
+            if (voiceOn) {
+              const words = currentStage === 3 ? ['오른', '왼', '세번째 버려!'] : ['하나', '둘', '셋'];
+              speakKo(words[idx], 1.35);
+            }
+          }
+        });
+
+        if (st.clapBeat && !triggeredEvents.has('clap') && nextB >= st.clapBeat) {
+          triggeredEvents.add('clap');
+          activeBanner = '👏 2번 공 정점! → 빈 오른손으로 허벅지 ‘짝!’ (3번 공 자리!)';
+          activePeakSide = 'R';
+          peakFlashTimer = 0.4;
+          if (soundOn) playTone(784, 0.08, 'square', 0.18);
+          if (voiceOn) speakKo('짝!', 1.4);
+        }
+      }
+
+      function drawPOVScene(W, H, state) {
+        ctx.clearRect(0, 0, W, H);
+
+        // Subtle room depth perspective background (1st person looking forward at wall/bed)
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+        bgGrad.addColorStop(0, '#0f172a');
+        bgGrad.addColorStop(0.72, '#162033');
+        bgGrad.addColorStop(1, '#1e293b');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Perspective room lines (Wall Plane in front of nose)
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+        ctx.lineWidth = 1;
+        const paneX = W * 0.18, paneY = H * 0.11, paneW = W * 0.64, paneH = H * 0.72;
+        ctx.strokeRect(paneX, paneY, paneW, paneH);
+        // Corner perspective rays
+        ctx.beginPath();
+        ctx.moveTo(0, 0); ctx.lineTo(paneX, paneY);
+        ctx.moveTo(W, 0); ctx.lineTo(paneX + paneW, paneY);
+        ctx.moveTo(0, H); ctx.lineTo(paneX, paneY + paneH);
+        ctx.moveTo(W, H); ctx.lineTo(paneX + paneW, paneY + paneH);
+        ctx.stroke();
+
+        // Stage 3 Mattress / Bed zone at bottom
+        if (currentStage === 3) {
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.10)';
+          ctx.fillRect(W * 0.14, H * 0.87, W * 0.72, H * 0.11);
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+          ctx.setLineDash([6, 6]);
+          ctx.strokeRect(W * 0.14, H * 0.87, W * 0.72, H * 0.11);
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#7dd3fc';
+          ctx.font = '700 13px -apple-system, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('🛏️ 침대 / 소파 매트리스 (STEP 3: 잡지 말고 여기에 3개 다 떨어뜨리세요!)', W * 0.5, H * 0.945);
+        }
+
+        const A = getHandAnchors(W, H);
+
+        // Draw ∞ Figure-8 Ghost Guide Arcs
+        ctx.save();
+        ctx.setLineDash([5, 7]);
+        ctx.lineWidth = 2;
+        // Right -> Left eyebrow arc
+        ctx.strokeStyle = 'rgba(255, 90, 54, 0.25)';
+        ctx.beginPath();
+        for (let i = 0; i <= 30; i++) {
+          const u = i / 30;
+          const x = A.R_throw.x + (A.L_catch.x - A.R_throw.x) * u;
+          const baseY = A.R_throw.y + (A.L_catch.y - A.R_throw.y) * u;
+          const y = baseY - (baseY - A.Peak_L.y) * 4 * u * (1 - u);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Left -> Right eyebrow arc
+        if (currentStage >= 2) {
+          ctx.strokeStyle = 'rgba(0, 191, 165, 0.25)';
+          ctx.beginPath();
+          for (let i = 0; i <= 30; i++) {
+            const u = i / 30;
+            const x = A.L_throw.x + (A.R_catch.x - A.L_throw.x) * u;
+            const baseY = A.L_throw.y + (A.R_catch.y - A.L_throw.y) * u;
+            const y = baseY - (baseY - A.Peak_R.y) * 4 * u * (1 - u);
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Draw Left & Right PEAK Trigger Rings (Forehead height!)
+        const drawPeakRing = (pt, sideLabel, isFlashing) => {
+          ctx.save();
+          const r = isFlashing ? 38 : 30;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
+          ctx.fillStyle = isFlashing ? 'rgba(255, 183, 3, 0.28)' : 'rgba(255, 183, 3, 0.08)';
+          ctx.fill();
+          ctx.lineWidth = isFlashing ? 3.5 : 1.8;
+          ctx.strokeStyle = isFlashing ? '#ffd166' : 'rgba(255, 183, 3, 0.45)';
+          ctx.stroke();
+
+          ctx.fillStyle = isFlashing ? '#ffe066' : 'rgba(255, 255, 255, 0.65)';
+          ctx.font = '700 12px -apple-system, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(sideLabel, pt.x, pt.y - r - 8);
+          if (isFlashing) {
+            ctx.font = '800 13px -apple-system, sans-serif';
+            ctx.fillStyle = '#ffd166';
+            ctx.fillText('⚡정점! 다음 손 출발!', pt.x, pt.y + r + 18);
+          }
+          ctx.restore();
+        };
+
+        drawPeakRing(A.Peak_L, '왼쪽 눈썹 위 정점', peakFlashTimer > 0 && activePeakSide === 'L');
+        if (currentStage >= 2) {
+          drawPeakRing(A.Peak_R, '오른쪽 눈썹 위 정점', peakFlashTimer > 0 && activePeakSide === 'R');
+        }
+
+        // Draw EYE GAZE TARGET (+ 시선 고정점) right between the two peaks!
+        const gazeX = W * 0.5, gazeY = H * 0.29;
+        ctx.save();
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.arc(gazeX, gazeY, 13, 0, Math.PI * 2);
+        ctx.moveTo(gazeX - 20, gazeY); ctx.lineTo(gazeX + 20, gazeY);
+        ctx.moveTo(gazeX, gazeY - 20); ctx.lineTo(gazeX, gazeY + 20);
+        ctx.stroke();
+
+        ctx.fillStyle = '#bae6fd';
+        ctx.font = '800 13px -apple-system, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('👁️ 내 시선 고정점 (절대 아래 손을 보지 마세요!)', gazeX, gazeY - 28);
+        ctx.restore();
+
+        // Peripheral vision divider hint
+        ctx.save();
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
+        ctx.setLineDash([4, 6]);
+        ctx.beginPath();
+        ctx.moveTo(W * 0.12, H * 0.66);
+        ctx.lineTo(W * 0.88, H * 0.66);
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.65)';
+        ctx.font = '600 12px -apple-system, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('↓ 주변시야 영역 (눈을 내리지 않아도 손이 흐릿하게 느껴집니다)', W * 0.13, H * 0.645);
+        ctx.restore();
+
+        // Draw 1st-Person Forearms & Palms (looking down from your own shoulders!)
+        const drawPOVHand = (h, side, isClapping) => {
+          ctx.save();
+          const shoulderX = side === 'L' ? W * 0.13 : W * 0.87;
+          const shoulderY = H + 25;
+
+          // Forearm from bottom corner into scene
+          ctx.strokeStyle = '#d4a373';
+          ctx.lineWidth = 32;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(shoulderX, shoulderY);
+          ctx.quadraticCurveTo(
+            side === 'L' ? h.x - 28 : h.x + 28,
+            H * 0.93,
+            h.x,
+            h.y + 10
+          );
+          ctx.stroke();
+
+          // Open cupped palm facing upward
+          ctx.fillStyle = isClapping ? '#fde047' : '#f3c69f';
+          ctx.strokeStyle = '#9c6644';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.ellipse(h.x, h.y, 38, 20, side === 'L' ? -0.15 : 0.15, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          // Scoop direction arrow inside palm
+          ctx.fillStyle = '#1e293b';
+          ctx.font = '800 13px -apple-system, sans-serif';
+          ctx.textAlign = 'center';
+          const label = (currentStage === 3 && beatTime > 2.6)
+            ? '팔짱! (잡지 마세요)'
+            : isClapping
+              ? '👏 허벅지 짝!!'
+              : side === 'L' ? '내 왼손 ↗ 안쪽 퍼올림' : '↖ 안쪽 퍼올림 내 오른손';
+          ctx.fillStyle = '#e2e8f0';
+          ctx.fillText(label, h.x, h.y + 42);
+          ctx.restore();
+        };
+
+        drawPOVHand(state.handL, 'L', false);
+        drawPOVHand(state.handR, 'R', state.clapPulse > 0.2);
+
+        // Draw Balls (1..visibleCount)
+        for (let i = 0; i < state.visibleCount; i++) {
+          const bObj = state.balls[i];
+          const nearPeak = bObj.inAir && Math.abs((bObj.u || 0) - 0.5) < 0.11;
+          const radius = nearPeak ? 25 : 22;
+
+          ctx.save();
+          // Shadow / glow
+          if (nearPeak) {
+            ctx.shadowColor = '#ffd166';
+            ctx.shadowBlur = 22;
+          } else {
+            ctx.shadowColor = 'rgba(0,0,0,0.45)';
+            ctx.shadowBlur = 10;
+          }
+
+          ctx.beginPath();
+          ctx.arc(bObj.x, bObj.y, radius, 0, Math.PI * 2);
+          ctx.fillStyle = BALL_COLORS[i];
+          ctx.fill();
+          ctx.lineWidth = nearPeak ? 3.5 : 2;
+          ctx.strokeStyle = nearPeak ? '#ffffff' : 'rgba(255,255,255,0.65)';
+          ctx.stroke();
+
+          // Specular highlight
+          ctx.shadowBlur = 0;
+          ctx.beginPath();
+          ctx.arc(bObj.x - radius * 0.3, bObj.y - radius * 0.3, radius * 0.26, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255,255,255,0.45)';
+          ctx.fill();
+
+          // Number label
+          ctx.fillStyle = i === 2 ? '#111827' : '#ffffff';
+          ctx.font = '900 16px -apple-system, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(BALL_NAMES[i], bObj.x, bObj.y + 1);
+          ctx.restore();
+        }
+
+        // Mini Side-View Inset ("코앞 유리창 평면 체크" — Why balls don't fly forward!)
+        const inW = 148, inH = 156, inX = W - inW - 14, inY = 14;
+        ctx.save();
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(inX, inY, inW, inH, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '700 11px -apple-system, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('옆모습 (유리창 평면)', inX + inW * 0.5, inY + 18);
+
+        // Person silhouette on left of inset, vertical glass plane at x + 82
+        ctx.strokeStyle = '#64748b';
+        ctx.lineWidth = 2;
+        // Head & torso
+        ctx.beginPath();
+        ctx.arc(inX + 42, inY + 52, 11, 0, Math.PI * 2);
+        ctx.moveTo(inX + 42, inY + 63);
+        ctx.lineTo(inX + 42, inY + 125);
+        // Bent elbow tucked at waist!
+        ctx.moveTo(inX + 42, inY + 76);
+        ctx.lineTo(inX + 45, inY + 106);
+        ctx.lineTo(inX + 82, inY + 106);
+        ctx.stroke();
+
+        // Invisible vertical glass wall line
+        ctx.strokeStyle = '#38bdf8';
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(inX + 86, inY + 30);
+        ctx.lineTo(inX + 86, inY + 136);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Plot balls on the vertical plane!
+        for (let i = 0; i < state.visibleCount; i++) {
+          const bObj = state.balls[i];
+          const normY = (bObj.y - H * 0.25) / (H * 0.56);
+          const py = inY + 44 + Math.max(0, Math.min(1.1, normY)) * 68;
+          ctx.beginPath();
+          ctx.arc(inX + 86, py, 5.5, 0, Math.PI * 2);
+          ctx.fillStyle = BALL_COLORS[i];
+          ctx.fill();
+        }
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 10px -apple-system, sans-serif';
+        ctx.fillText('팔꿈치 고정 · 수직 상승', inX + inW * 0.5, inY + 147);
+        ctx.restore();
+
+        // Top-Left Live Cue Pill
+        if (activeBanner) {
+          ctx.save();
+          ctx.font = '800 14px -apple-system, sans-serif';
+          const tw = ctx.measureText(activeBanner).width;
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+          ctx.strokeStyle = '#ff7a45';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.roundRect(14, 14, tw + 28, 36, 10);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#f8fafc';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(activeBanner, 28, 32);
+          ctx.restore();
+        }
+      }
+
+      // =========================================================================
+      // MODE 2: FINGER PEAK TIMING RHYTHM GAME
+      // =========================================================================
+      const gameCanvas = document.getElementById('gameCanvas');
+      const gctx = gameCanvas.getContext('2d');
+      const streakEl = document.getElementById('gameStreak');
+
+      let gBalls = []; // flying balls in game
+      let gStreak = 0;
+      let gBest = 0;
+      let gExpectedHand = 'R'; // starts with Right hand!
+      let gFeedback = '오른손 버튼 [ J ]을 눌러 1번 공을 눈썹 높이로 띄워보세요!';
+      let gFeedbackColor = '#38bdf8';
+      let gNextBallIdx = 0;
+
+      function resetGame() {
+        gBalls = [];
+        gStreak = 0;
+        gExpectedHand = 'R';
+        gNextBallIdx = 0;
+        gFeedback = '시작! 오른손 [ J ] 버튼을 눌러 1번 공을 띄워보세요';
+        gFeedbackColor = '#38bdf8';
+        updateStreakUI();
+      }
+
+      function updateStreakUI() {
+        streakEl.textContent = `연속 정점 성공: ${gStreak} / 6 (최고 ${gBest})`;
+      }
+
+      document.getElementById('btnGameReset').addEventListener('click', resetGame);
+
+      function handleHandTap(hand) {
+        ensureAudio();
+        const padEl = hand === 'L' ? document.getElementById('padLeft') : document.getElementById('padRight');
+        padEl.classList.add('pressed');
+        setTimeout(() => padEl.classList.remove('pressed'), 120);
+
+        // Case 1: No balls in air -> start rally!
+        const activeAir = gBalls.filter((b) => b.u < 1.0);
+        if (activeAir.length === 0) {
+          if (hand !== 'R') {
+            gFeedback = '첫 공은 공 2개를 쥔 오른손 [ J ]부터 출발합니다!';
+            gFeedbackColor = '#fbbf24';
+            playTone(220, 0.14, 'sawtooth', 0.15);
+            return;
+          }
+          spawnGameBall('R');
+          gExpectedHand = 'L';
+          gFeedback = '좋아요! 1번 공이 위쪽 노란 [PEAK 링]에 들어가는 순간 왼손 [ F ]를 누르세요!';
+          gFeedbackColor = '#38bdf8';
+          playTone(440, 0.1, 'triangle', 0.24);
+          return;
+        }
+
+        // Case 2: Check wrong hand
+        if (hand !== gExpectedHand) {
+          gFeedback = `손 순서가 꼬였어요! 지금은 ${gExpectedHand === 'L' ? '왼손 [ F ]' : '오른손 [ J ]'} 차례입니다.`;
+          gFeedbackColor = '#f87171';
+          gStreak = 0;
+          updateStreakUI();
+          playTone(180, 0.18, 'sawtooth', 0.18);
+          return;
+        }
+
+        // Case 3: Judge timing against the most recently thrown ball!
+        const latest = activeAir[activeAir.length - 1];
+        // Peak is at u = 0.50! Generous sweet spot: u in [0.34, 0.67]
+        if (latest.u < 0.33) {
+          gFeedback = '⚡ 너무 빨라요! 앞선 공이 위쪽 노란 정점 링에 올라갈 때까지 살짝 기다리세요!';
+          gFeedbackColor = '#fbbf24';
+          gStreak = 0;
+          gBalls = [];
+          gExpectedHand = 'R';
+          updateStreakUI();
+          playTone(210, 0.18, 'sawtooth', 0.18);
+        } else if (latest.u > 0.69) {
+          gFeedback = '🐢 너무 늦었어요! 공을 잡으려다 던지면 손이 꼬입니다 — 꼭대기(정점)에서 미리 던지세요!';
+          gFeedbackColor = '#f87171';
+          gStreak = 0;
+          gBalls = [];
+          gExpectedHand = 'R';
+          updateStreakUI();
+          playTone(175, 0.22, 'sawtooth', 0.2);
+        } else {
+          // PERFECT PEAK TIMING!
+          const isPerfect = Math.abs(latest.u - 0.5) < 0.09;
+          gStreak += 1;
+          gBest = Math.max(gBest, gStreak);
+          spawnGameBall(hand);
+          gExpectedHand = hand === 'L' ? 'R' : 'L';
+          updateStreakUI();
+
+          if (gStreak === 2) {
+            gFeedback = '🎉 바로 그거예요!! 방금 마의 3번째 공(노란 공)이 정점 박자에 정확히 탈출했습니다!';
+          } else if (gStreak >= 6) {
+            gFeedback = `🏆 완벽한 3구 캐스케이드 리듬 마스터! (${gStreak}연속 정점 히트!) 이제 양말/공 3개를 들어보세요!`;
+          } else {
+            gFeedback = isPerfect
+              ? `✨ PERFECT 정점 타이밍! 이제 이 공이 정점에 닿을 때 ${gExpectedHand === 'L' ? '왼손 [F]' : '오른손 [J]'}!`
+              : `👍 GOOD! 정점 출발 성공! 다음은 ${gExpectedHand === 'L' ? '왼손 [F]' : '오른손 [J]'} 준비!`;
+          }
+          gFeedbackColor = '#4ade80';
+          playTone(hand === 'L' ? 587.33 : 659.25, 0.11, 'triangle', 0.26);
+        }
+      }
+
+      function spawnGameBall(fromHand) {
+        const idx = gNextBallIdx % 3;
+        gNextBallIdx += 1;
+        gBalls.push({
+          ballIdx: idx,
+          from: fromHand,
+          to: fromHand === 'R' ? 'L' : 'R',
+          u: 0
+        });
+      }
+
+      document.getElementById('padLeft').addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        handleHandTap('L');
+      });
+      document.getElementById('padRight').addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        handleHandTap('R');
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (activeMode !== 'game' || e.repeat) return;
+        if (e.key === 'f' || e.key === 'F' || e.key === 'ㄹ') {
+          e.preventDefault();
+          handleHandTap('L');
+        } else if (e.key === 'j' || e.key === 'J' || e.key === 'ㅓ') {
+          e.preventDefault();
+          handleHandTap('R');
+        }
+      });
+
+      function updateAndDrawGame(dtSec) {
+        const W = gameCanvas.width, H = gameCanvas.height;
+        gctx.fillStyle = '#0f172a';
+        gctx.fillRect(0, 0, W, H);
+
+        const peakL = { x: W * 0.37, y: H * 0.28 };
+        const peakR = { x: W * 0.63, y: H * 0.28 };
+        const handL = { x: W * 0.31, y: H * 0.82 };
+        const handR = { x: W * 0.69, y: H * 0.82 };
+
+        // Advance flying balls (1 full flight = 1.25 seconds for comfortable learning)
+        const flightSec = 1.25;
+        for (let i = gBalls.length - 1; i >= 0; i--) {
+          gBalls[i].u += dtSec / flightSec;
+          if (gBalls[i].u > 1.08) {
+            // If user never threw the next ball before it landed, end rally gently
+            const stillFlying = gBalls.some((other, idx) => idx !== i && other.u < 1.0);
+            gBalls.splice(i, 1);
+            if (!stillFlying && gStreak > 0) {
+              gFeedback = '공이 손에 떨어질 때까지 안 던져서 멈췄어요! 다음엔 정점 링에서 미리 눌러보세요.';
+              gFeedbackColor = '#fbbf24';
+              gStreak = 0;
+              gExpectedHand = 'R';
+              updateStreakUI();
+            }
+          }
+        }
+
+        const latest = gBalls[gBalls.length - 1];
+        const inSweetSpot = latest && latest.u >= 0.34 && latest.u <= 0.67;
+
+        // Draw Peak Target Rings
+        [
+          { pt: peakL, active: inSweetSpot && latest.from === 'R', label: 'PEAK 링 (왼손 [F] 누를 타이밍!)' },
+          { pt: peakR, active: inSweetSpot && latest.from === 'L', label: 'PEAK 링 (오른손 [J] 누를 타이밍!)' }
+        ].forEach(({ pt, active, label }) => {
+          gctx.save();
+          gctx.beginPath();
+          gctx.arc(pt.x, pt.y, active ? 48 : 40, 0, Math.PI * 2);
+          gctx.fillStyle = active ? 'rgba(74, 222, 128, 0.26)' : 'rgba(255, 183, 3, 0.10)';
+          gctx.fill();
+          gctx.lineWidth = active ? 4 : 2;
+          gctx.strokeStyle = active ? '#4ade80' : 'rgba(255, 183, 3, 0.5)';
+          gctx.stroke();
+
+          gctx.fillStyle = active ? '#86efac' : '#cbd5e1';
+          gctx.font = '700 12px -apple-system, sans-serif';
+          gctx.textAlign = 'center';
+          gctx.fillText(active ? '⚡ 지금 반대 손 누르세요!!' : label, pt.x, pt.y - 52);
+          gctx.restore();
+        });
+
+        // Hands
+        [
+          { pt: handL, label: '🤚 왼손 [F]', next: gExpectedHand === 'L' && inSweetSpot },
+          { pt: handR, label: '✋ 오른손 [J]', next: (gBalls.length === 0 && gExpectedHand === 'R') || (gExpectedHand === 'R' && inSweetSpot) }
+        ].forEach(({ pt, label, next }) => {
+          gctx.save();
+          gctx.beginPath();
+          gctx.ellipse(pt.x, pt.y, 48, 22, 0, 0, Math.PI * 2);
+          gctx.fillStyle = next ? '#ff7a45' : '#334155';
+          gctx.fill();
+          gctx.lineWidth = 2.5;
+          gctx.strokeStyle = next ? '#ffffff' : '#64748b';
+          gctx.stroke();
+          gctx.fillStyle = '#ffffff';
+          gctx.font = '800 14px -apple-system, sans-serif';
+          gctx.textAlign = 'center';
+          gctx.textBaseline = 'middle';
+          gctx.fillText(label, pt.x, pt.y);
+          gctx.restore();
+        });
+
+        // Flying balls
+        gBalls.forEach((b) => {
+          const s = b.from === 'R' ? handR : handL;
+          const e = b.to === 'L' ? handL : handR;
+          const pk = b.from === 'R' ? peakL : peakR;
+          const u = Math.min(b.u, 1.0);
+          const x = s.x + (e.x - s.x) * u;
+          const baseY = s.y + (e.y - s.y) * u;
+          const y = baseY - (baseY - pk.y) * 4 * u * (1 - u);
+
+          gctx.save();
+          gctx.beginPath();
+          gctx.arc(x, y, 24, 0, Math.PI * 2);
+          gctx.fillStyle = BALL_COLORS[b.ballIdx];
+          gctx.fill();
+          gctx.lineWidth = 3;
+          gctx.strokeStyle = '#ffffff';
+          gctx.stroke();
+          gctx.fillStyle = b.ballIdx === 2 ? '#111827' : '#ffffff';
+          gctx.font = '900 16px -apple-system, sans-serif';
+          gctx.textAlign = 'center';
+          gctx.textBaseline = 'middle';
+          gctx.fillText(BALL_NAMES[b.ballIdx], x, y);
+          gctx.restore();
+        });
+
+        // Feedback Banner
+        gctx.save();
+        gctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+        gctx.fillRect(0, 0, W, 48);
+        gctx.fillStyle = gFeedbackColor;
+        gctx.font = '800 15px -apple-system, sans-serif';
+        gctx.textAlign = 'center';
+        gctx.textBaseline = 'middle';
+        gctx.fillText(gFeedback, W * 0.5, 24);
+        gctx.restore();
+      }
+
+      // =========================================================================
+      // MODE 3: BEDSIDE HANDS-FREE AUTO-LOOP VOICE COACH
+      // =========================================================================
+      let currentDrill = 'clap';
+      let drillTimer = null;
+      let drillRunning = false;
+      let drillBPM = 108;
+      let drillRestSec = 4;
+
+      const statusTextEl = document.getElementById('drillStatusText');
+      const bigCueEl = document.getElementById('bigCueText');
+      const bcEls = [
+        document.getElementById('bc1'),
+        document.getElementById('bc2'),
+        document.getElementById('bc3')
+      ];
+
+      function clearBeatLights() {
+        bcEls.forEach((el, idx) => { el.className = 'beat-circle'; el.textContent = String(idx + 1); });
+      }
+
+      document.querySelectorAll('#drillPresetRow button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          ensureAudio();
+          currentDrill = btn.dataset.drill;
+          document.querySelectorAll('#drillPresetRow button').forEach((b) => b.classList.toggle('active-toggle', b === btn));
+          if (drillRunning) {
+            stopDrill();
+            startDrill();
+          }
+        });
+      });
+
+      document.getElementById('bpmRange').addEventListener('input', (e) => {
+        drillBPM = Number(e.target.value);
+        const desc = drillBPM < 96 ? '높게 천천히 던지기' : drillBPM <= 116 ? '표준 이마 높이' : '낮고 빠른 리듬';
+        document.getElementById('bpmVal').textContent = `${drillBPM} BPM (${desc})`;
+      });
+
+      document.getElementById('restRange').addEventListener('input', (e) => {
+        drillRestSec = Number(e.target.value);
+        document.getElementById('restVal').textContent = `${drillRestSec}초 휴식`;
+      });
+
+      let wakeLockSentinel = null;
+      async function requestScreenAwake(enable) {
+        if (!('wakeLock' in navigator)) return;
+        try {
+          if (enable && !wakeLockSentinel) {
+            wakeLockSentinel = await navigator.wakeLock.request('screen');
+            wakeLockSentinel.addEventListener('release', () => { wakeLockSentinel = null; });
+          } else if (!enable && wakeLockSentinel) {
+            await wakeLockSentinel.release();
+            wakeLockSentinel = null;
+          }
+        } catch (_) {}
+      }
+
+      function stopDrill() {
+        drillRunning = false;
+        requestScreenAwake(false);
+        if (drillTimer) clearTimeout(drillTimer);
+        drillTimer = null;
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        clearBeatLights();
+        document.getElementById('btnStartDrill').textContent = '▶ 자동 반복 코칭 시작';
+        statusTextEl.textContent = '일시 정지됨 — 준비되면 다시 시작을 누르세요';
+        bigCueEl.textContent = '대기 중';
+      }
+
+      function scheduleStep(fn, ms) {
+        drillTimer = setTimeout(() => {
+          if (!drillRunning) return;
+          fn();
+        }, ms);
+      }
+
+      function runOneDrillRep(repNum) {
+        if (!drillRunning) return;
+        const beatMs = Math.round(60000 / drillBPM);
+        clearBeatLights();
+
+        if (currentDrill === 'cascade') {
+          // Continuous alternating Left/Right metronome
+          let step = 0;
+          statusTextEl.textContent = '연속 3구 리듬 진행 중 — 눈은 정면 이마 높이 고정!';
+          const tick = () => {
+            if (!drillRunning) return;
+            const isRight = step % 2 === 0;
+            clearBeatLights();
+            const idx = step % 3;
+            bcEls[idx].classList.add(`lit-${idx + 1}`);
+            bigCueEl.textContent = isRight ? '✋ 오른손 투척!' : '🤚 왼손 투척!';
+            playTone(isRight ? 440 : 587.33, 0.09, 'triangle', 0.28);
+            if (step < 8) speakKo(isRight ? '오른' : '왼', 1.5);
+            step += 1;
+            scheduleStep(tick, beatMs);
+          };
+          tick();
+          return;
+        }
+
+        // Prep Cue ("준비...")
+        statusTextEl.textContent = `${repNum}회차 세트 — 양팔 옆구리에 붙이고 시선은 정면!`;
+        bigCueEl.textContent = '준비...';
+        playTone(330, 0.07, 'sine', 0.15);
+        speakKo('준비', 1.35);
+
+        scheduleStep(() => {
+          // Beat 1: Right Hand Throw 1
+          clearBeatLights();
+          bcEls[0].classList.add('lit-1');
+          bigCueEl.textContent = '1️⃣ 오른손 투척!';
+          playTone(440, 0.11, 'triangle', 0.3);
+          speakKo('오른', 1.45);
+
+          scheduleStep(() => {
+            // Beat 2: Left Hand Throw 2 (right when Ball 1 hits Peak!)
+            clearBeatLights();
+            bcEls[1].classList.add('lit-2');
+            bigCueEl.textContent = '2️⃣ (1번 정점!) 왼손 투척!';
+            playTone(554.37, 0.11, 'triangle', 0.3);
+            speakKo('왼', 1.45);
+
+            scheduleStep(() => {
+              // Beat 3: Action depends on drill!
+              clearBeatLights();
+              bcEls[2].classList.add('lit-3');
+              if (currentDrill === 'clap') {
+                bigCueEl.textContent = '👏 허벅지 짝!! (그다음 착·착)';
+                playTone(880, 0.1, 'square', 0.25);
+                speakKo('짝!', 1.5);
+              } else if (currentDrill === 'drop3') {
+                bigCueEl.textContent = '3️⃣ 오른손 3번 투척 → 팔짱! (다 버려!)';
+                playTone(659.25, 0.14, 'triangle', 0.32);
+                speakKo('오른! 버려!', 1.4);
+              } else {
+                bigCueEl.textContent = '3️⃣ 오른손 3번 투척 → 착·착·착 잡기!';
+                playTone(659.25, 0.14, 'triangle', 0.32);
+                speakKo('셋! 잡고!', 1.4);
+              }
+
+              // Rest countdown to pick up balls from bed
+              scheduleStep(() => {
+                clearBeatLights();
+                statusTextEl.textContent = `휴식 (${drillRestSec}초) — 침대에서 공 3개를 다시 쥐고 호흡을 고르세요`;
+                bigCueEl.textContent = `공 줍고 세팅 (${drillRestSec}초)...`;
+                scheduleStep(() => runOneDrillRep(repNum + 1), drillRestSec * 1000);
+              }, Math.round(beatMs * 1.4));
+            }, beatMs);
+          }, beatMs);
+        }, 950);
+      }
+
+      function startDrill() {
+        ensureAudio();
+        drillRunning = true;
+        requestScreenAwake(true);
+        document.getElementById('btnStartDrill').textContent = '⏹ 코칭 정지';
+        runOneDrillRep(1);
+      }
+
+      document.getElementById('btnStartDrill').addEventListener('click', () => {
+        if (drillRunning) stopDrill();
+        else startDrill();
+      });
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+
+      // =========================================================================
+      // MAIN ANIMATION LOOP
+      // =========================================================================
+      selectStage(3);
+
+      function tick(now) {
+        const rawDt = Math.min(0.05, (now - lastFrameTs) / 1000);
+        lastFrameTs = now;
+
+        if (peakFlashTimer > 0) {
+          peakFlashTimer = Math.max(0, peakFlashTimer - rawDt);
+        }
+
+        if (activeMode === 'pov') {
+          if (isPlaying) {
+            // Base tempo: 1.55 beats per second at 1.0x speed
+            let effSpeed = speedMul;
+            if (peakFreezeOn && peakFlashTimer > 0.15) {
+              effSpeed *= 0.28; // Gentle bullet-time right at the peak trigger!
+            }
+            const prevB = beatTime;
+            const loopLen = STAGES[currentStage].loopBeats;
+            beatTime += rawDt * 1.55 * effSpeed;
+
+            if (beatTime >= loopLen) {
+              beatTime = beatTime % loopLen;
+              triggeredEvents.clear();
+              triggerStageAudioAndCues(-0.01, beatTime);
+            } else {
+              triggerStageAudioAndCues(prevB, beatTime);
+            }
+          }
+          const state = computeSceneState(beatTime, povCanvas.width, povCanvas.height);
+          drawPOVScene(povCanvas.width, povCanvas.height, state);
+        } else if (activeMode === 'game') {
+          updateAndDrawGame(rawDt);
+        }
+
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
